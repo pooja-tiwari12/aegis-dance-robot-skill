@@ -1,0 +1,70 @@
+{
+  "schema": "ffskill/1",
+  "name": "aegis_dance",
+  "slug": "poojatiwari/aegis-dance",
+  "version": "0.1.0",
+  "category": "motion",
+  "runtime": "coded",
+  "author": "poojatiwari",
+  "author_pubkey": null,
+  "signature": null,
+  "requires_capabilities": [
+    "motion",
+    "state"
+  ],
+  "requires_platforms": [
+    "aegis"
+  ],
+  "min_ff_sdk": "0.7.0",
+  "permission": "motion",
+  "entry": "src/skill.py:run",
+  "payload_map": [
+    {
+      "path": "manifest.json",
+      "zone": "clear",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "platform": "*",
+      "arch": "*"
+    },
+    {
+      "path": "SKILL.md",
+      "zone": "clear",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "platform": "*",
+      "arch": "*"
+    },
+    {
+      "path": "src/skill.py",
+      "zone": "clear",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "platform": "aegis",
+      "arch": "aarch64"
+    }
+  ],
+  "live_on": [],
+  "pricing_hint": {
+    "model": "free",
+    "amount_cents": 0,
+    "currency": "USD",
+    "interval": "once"
+  },
+  "description": "Aegis dances: diagonal step, wiggle, full spin, a pause, a paw wave, then lies down. HONEST NOTE: tested in the workshop simulator and ff-skill dry-run only; not yet run on a real Aegis; live_on=[].",
+  "license": "proprietary",
+  "min_battery": 0.1,
+  "downgrade_on_expiry": "safe_pose",
+  "safety": {
+    "safe_pose": "aegis.passive",
+    "estop_live": true,
+    "motion_class": "locomotion",
+    "locomotion": true,
+    "physical_safeguards": [
+      "barrier_1m"
+    ],
+    "verify_after_set": "each motion call returns CallResult; the skill stops on the first success=False"
+  },
+  "scenario": "education",
+  "optional_capabilities": [],
+  "exports": [
+    "run"
+  ]
+}
